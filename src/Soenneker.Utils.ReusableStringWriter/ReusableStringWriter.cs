@@ -10,23 +10,20 @@ namespace Soenneker.Utils.ReusableStringWriter;
 /// </summary>
 public sealed class ReusableStringWriter : StringWriter
 {
-    private readonly StringBuilder _sb;
-
     public ReusableStringWriter() : base(new StringBuilder(256))
     {
-        _sb = GetStringBuilder();
     }
 
     /// <summary>
     /// Clears the logical contents while retaining the internal buffer for reuse. Existing characters are not securely erased.
     /// </summary>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public void Reset() => _sb.Clear();
+    public void Reset() => GetStringBuilder().Clear();
 
     /// <summary>
     /// Allocates and returns the accumulated string while leaving the internal buffer and logical contents intact.
     /// </summary>
     /// <returns>The current contents of the internal buffer as a <see cref="string"/>.</returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public string Finish() => _sb.ToString();
+    public string Finish() => ToString();
 }
